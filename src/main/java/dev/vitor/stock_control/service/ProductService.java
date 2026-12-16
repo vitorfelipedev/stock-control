@@ -24,7 +24,7 @@ public class ProductService {
     @Transactional
     public ProductResponseDTO create(ProductRequestDTO dto){
         if(productRepository.existsBySku(dto.sku())){
-            throw new BusinessRuleException("Já existe um produto cadastrado com o SKU: " + dto.sku())
+            throw new BusinessRuleException("Já existe um produto cadastrado com o SKU: " + dto.sku());
         }
 
         Product product = productMapper.toEntity(dto);
