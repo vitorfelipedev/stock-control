@@ -3,9 +3,10 @@ package dev.vitor.stock_control.service;
 import dev.vitor.stock_control.dto.ProductRequestDTO;
 import dev.vitor.stock_control.dto.ProductResponseDTO;
 import dev.vitor.stock_control.entity.Product;
+import dev.vitor.stock_control.exception.BusinessRuleException;
+import dev.vitor.stock_control.exception.ResourceNotFoundException;
 import dev.vitor.stock_control.mapper.ProductMapper;
 import dev.vitor.stock_control.repository.ProductRepository;
-import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
@@ -23,7 +24,7 @@ public class ProductService {
     @Transactional
     public ProductResponseDTO create(ProductRequestDTO dto){
         if(productRepository.existsBySku(dto.sku())){
-            throw new RuntimeException("O produto já existe");
+            throw new BusinessRuleException("Já existe um produto cadastrado com o SKU: " + dto.sku())
         }
 
         Product product = productMapper.toEntity(dto);
@@ -40,14 +41,14 @@ public class ProductService {
     public ProductResponseDTO findById(Long id) {
         return productRepository.findByIdAndActiveTrue(id)
                 .map(productMapper::toResponse)
-                .orElseThrow(() -> new EntityNotFoundException(
+                .orElseThrow(() -> new ResourceNotFoundException(
                         "Produto não encontrado: " + id
                 ));
     }
 
     @Transactional
     public ProductResponseDTO update(Long id, ProductRequestDTO dto){
-        Product product = productRepository.findByIdAndActiveTrue(id).orElseThrow(()->new EntityNotFoundException("Produto não encontrado: " + id));
+        Product product = productRepository.findByIdAndActiveTrue(id).orElseThrow(()->new ResourceNotFoundException("Produto não encontrado: " + id));
         product.setName(dto.name());
         product.setDescription(dto.description());
         product.setUnd(dto.und());
@@ -60,7 +61,7 @@ public class ProductService {
 
     @Transactional
     public ProductResponseDTO deactivate(Long id){
-        Product product = productRepository.findByIdAndActiveTrue(id).orElseThrow(()->new EntityNotFoundException("Produto não encontrado: " + id));
+        Product product = productRepository.findByIdAndActiveTrue(id).orElseThrow(()->new ResourceNotFoundException("Produto não encontrado: " + id));
         product.setActive(false);
         Product saved = productRepository.save(product);
         return  productMapper.toResponse(saved);
@@ -68,7 +69,7 @@ public class ProductService {
 
     @Transactional
     public ProductResponseDTO activate(Long id){
-        Product product = productRepository.findById(id).orElseThrow(()->new EntityNotFoundException("Produto não encontrado: " + id));
+        Product product = productRepository.findById(id).orElseThrow(()->new ResourceNotFoundException("Produto não encontrado: " + id));
         product.setActive(true);
         Product saved = productRepository.save(product);
         return  productMapper.toResponse(saved);
