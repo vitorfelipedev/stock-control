@@ -19,13 +19,14 @@ import java.util.List;
 
 @Service
 public class StockMovementService {
-    private StockMovementRepository stockMovementRepository;
-    private ProductRepository productRepository;
-    private StockMovementMapper stockMovementMapper;
+    private final StockMovementRepository stockMovementRepository;
+    private final ProductRepository productRepository;
+    private final StockMovementMapper stockMovementMapper;
 
-    public StockMovementService(StockMovementRepository stockMovementRepository, ProductRepository productRepository) {
+    public StockMovementService(StockMovementRepository stockMovementRepository, ProductRepository productRepository, StockMovementMapper stockMovementMapper) {
         this.stockMovementRepository = stockMovementRepository;
         this.productRepository = productRepository;
+        this.stockMovementMapper = stockMovementMapper;
     }
 
     @Transactional
