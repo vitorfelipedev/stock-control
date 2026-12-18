@@ -15,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
+import java.util.List;
 
 @Service
 public class StockMovementService {
@@ -41,5 +42,14 @@ public class StockMovementService {
         StockMovement stockMovement = stockMovementMapper.toEntity(dto, product);
         StockMovement saved = stockMovementRepository.save(stockMovement);
         return stockMovementMapper.toResponse(saved);
+    }
+
+    @Transactional(readOnly = true)
+    public List<StockMovementResponseDTO> findByProductId(Long productId){
+        if (!productRepository.existsById(productId)) {
+            throw new ResourceNotFoundException("Produto não encontrado: " + productId);
+        }
+        List<StockMovement> stockMovements = stockMovementRepository.findAllByProductIdOrderByCreatedAtDesc(productId);
+        return stockMovements.stream().map(stockMovementMapper::toResponse).toList();
     }
 }
