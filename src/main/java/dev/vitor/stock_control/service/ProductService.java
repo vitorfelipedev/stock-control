@@ -36,7 +36,7 @@ public class ProductService {
 
     @Transactional(readOnly = true)
     public Page<ProductResponseDTO> findAll(Pageable pageable){
-        return productRepository.findAllByActiveTrue(pageable).stream().map(productMapper::toResponse);
+        return productRepository.findAllByActiveTrue(pageable).map(productMapper::toResponse);
     }
 
     @Transactional(readOnly = true)
