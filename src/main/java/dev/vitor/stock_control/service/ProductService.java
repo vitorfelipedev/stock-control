@@ -76,4 +76,14 @@ public class ProductService {
         Product saved = productRepository.save(product);
         return  productMapper.toResponse(saved);
     }
+
+    @Transactional(readOnly = true)
+    public  Page<ProductResponseDTO> findLowStock(Pageable pageable){
+        return productRepository.findLowStock(pageable).map(productMapper::toResponse);
+    }
+
+    @Transactional(readOnly = true)
+    public  Page<ProductResponseDTO> findHighStock(Pageable pageable){
+        return productRepository.findHighStock(pageable).map(productMapper::toResponse);
+    }
 }

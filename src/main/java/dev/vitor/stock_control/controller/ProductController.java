@@ -46,4 +46,14 @@ public class ProductController {
         productService.deactivate(id);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/low-stock")
+    public ResponseEntity<Page<ProductResponseDTO>> findLowStock(Pageable pageable){
+        return  ResponseEntity.ok(productService.findLowStock(pageable));
+    }
+
+    @GetMapping("/high-stock")
+    public ResponseEntity<Page<ProductResponseDTO>> findHighStock(Pageable pageable){
+        return  ResponseEntity.ok(productService.findHighStock(pageable));
+    }
 }
