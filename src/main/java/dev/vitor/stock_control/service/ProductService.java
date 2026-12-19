@@ -7,6 +7,8 @@ import dev.vitor.stock_control.exception.BusinessRuleException;
 import dev.vitor.stock_control.exception.ResourceNotFoundException;
 import dev.vitor.stock_control.mapper.ProductMapper;
 import dev.vitor.stock_control.repository.ProductRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
@@ -33,8 +35,8 @@ public class ProductService {
     }
 
     @Transactional(readOnly = true)
-    public List<ProductResponseDTO> findAll(){
-        return productRepository.findAllByActiveTrue().stream().map(productMapper::toResponse).toList();
+    public Page<ProductResponseDTO> findAll(Pageable pageable){
+        return productRepository.findAllByActiveTrue(pageable).stream().map(productMapper::toResponse);
     }
 
     @Transactional(readOnly = true)
