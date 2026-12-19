@@ -1,6 +1,7 @@
 package dev.vitor.stock_control.security;
 
 import com.nimbusds.jose.jwk.source.ImmutableSecret;
+import dev.vitor.stock_control.config.AdminSeedRecord;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -31,7 +32,7 @@ import java.nio.charset.StandardCharsets;
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
-@EnableConfigurationProperties(JwtProperties.class)
+@EnableConfigurationProperties({JwtProperties.class, AdminSeedRecord.class})
 public class SecurityConfig {
     private final JwtProperties jwtProperties;
     private final ValidateActiveOAuth2TokenValidator validateActiveOAuth2TokenValidator;

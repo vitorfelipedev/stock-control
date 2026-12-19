@@ -29,4 +29,8 @@ public class TokenService {
         JwtEncoderParameters jwtEncoderParameters = JwtEncoderParameters.from(jwsHeader, jwtClaimsSet);
         return jwtEncoder.encode(jwtEncoderParameters).getTokenValue();
     }
+
+    public Integer getExpirationSeconds(){
+        return jwtProperties.expirationSeconds();
+    }
 }
