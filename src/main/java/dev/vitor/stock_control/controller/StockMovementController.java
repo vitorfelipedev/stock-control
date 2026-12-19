@@ -24,7 +24,7 @@ public class StockMovementController {
         return ResponseEntity.status(HttpStatus.CREATED).body(stockMovementService.registerMovement(dto));
     }
 
-    @GetMapping("/{productId}")
+    @GetMapping("/product/{productId}")
     public ResponseEntity<List<StockMovementResponseDTO>> listMovement(@PathVariable Long productId){
         return ResponseEntity.ok(stockMovementService.findByProductId(productId));
     }
