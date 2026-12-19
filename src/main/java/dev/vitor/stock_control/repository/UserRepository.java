@@ -11,4 +11,5 @@ public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findByEmail(String email);
     Page<User> findAllByActiveTrue(Pageable pageable);
     boolean existsByEmail(String email);
+    boolean existsByIdAndActiveTrue(Long id);
 }
