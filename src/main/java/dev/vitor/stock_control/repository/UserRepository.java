@@ -1,0 +1,14 @@
+package dev.vitor.stock_control.repository;
+
+import dev.vitor.stock_control.entity.User;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+
+public interface UserRepository extends JpaRepository<User, Long> {
+    Optional<User> findByEmail(String email);
+    Page<User> findAllByActiveTrue(Pageable pageable);
+    boolean existsByEmail(String email);
+}
