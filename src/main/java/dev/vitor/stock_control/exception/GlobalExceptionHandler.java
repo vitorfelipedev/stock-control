@@ -52,6 +52,15 @@ public class GlobalExceptionHandler {
     return problemDetail;
   }
 
-
+  @ExceptionHandler(EmailAlreadyExistsException.class)
+    public ProblemDetail handleEmailAlreadyExistsException(EmailAlreadyExistsException ex){
+      ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+              HttpStatus.CONFLICT,
+              ex.getMessage()
+      );
+      problemDetail.setDetail("Violação de regra de negócio");
+      problemDetail.setProperty("timestamp", Instant.now());
+      return problemDetail;
+  }
 }
 
