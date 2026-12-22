@@ -17,8 +17,9 @@ public class ValidateActiveOAuth2TokenValidator implements OAuth2TokenValidator<
 
     @Override
     public OAuth2TokenValidatorResult validate(Jwt token) {
-        Long id = token.getClaim("userId");
-        if(id != null && userRepository.existsByIdAndActiveTrue(id)){
+        Object rawId = token.getClaim("userId");
+        Long id = (rawId instanceof Number number) ? number.longValue() : null;
+        if (id != null && userRepository.existsByIdAndActiveTrue(id)) {
             return OAuth2TokenValidatorResult.success();
         }
 
