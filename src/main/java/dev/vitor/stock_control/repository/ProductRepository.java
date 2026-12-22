@@ -18,11 +18,12 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     @Query("SELECT p FROM Product p WHERE p.active = true AND p.quantity <= p.minStock")
     Page<Product> findLowStock(Pageable pageable);
 
-    @Query("SELECT p FROM Product p WHERE p.active = true AND p.quantity >= p.maxStock")
+    @Query("SELECT p FROM Product p WHERE p.active = true AND p.maxStock IS NOT NULL AND p.quantity >= p.maxStock")
     Page<Product> findHighStock(Pageable pageable);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT p FROM Product p WHERE p.id = :id AND p.active = true")
     Optional<Product> findByIdAndActiveTrueForUpdate(Long id);
 
+    boolean existsBySkuAndIdNot(String sku, Long id);
 }

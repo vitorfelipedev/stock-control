@@ -28,7 +28,7 @@ public class ProductService {
         if(productRepository.existsBySku(dto.sku())){
             throw new BusinessRuleException("Já existe um produto cadastrado com o SKU: " + dto.sku());
         }
-        if(dto.minStock().compareTo(dto.maxStock()) > 0){
+        if(dto.maxStock() != null && dto.minStock().compareTo(dto.maxStock()) > 0){
             throw new BusinessRuleException("O mínimo de estoque precisa ser igual ou menor ao máximo.");
         }
 
@@ -54,10 +54,10 @@ public class ProductService {
     @Transactional
     public ProductResponseDTO update(Long id, ProductRequestDTO dto){
         Product product = productRepository.findByIdAndActiveTrue(id).orElseThrow(()->new ResourceNotFoundException("Produto não encontrado: " + id));
-        if(productRepository.existsBySku(dto.sku())){
+        if(productRepository.existsBySkuAndIdNot(dto.sku(), id)){
             throw new BusinessRuleException("Já existe um produto cadastrado com o SKU: " + dto.sku());
         }
-        if(dto.minStock().compareTo(dto.maxStock()) > 0){
+        if(dto.maxStock() != null && dto.minStock().compareTo(dto.maxStock()) > 0){
             throw new BusinessRuleException("O mínimo de estoque precisa ser igual ou menor ao máximo.");
         }
         product.setSku(dto.sku());

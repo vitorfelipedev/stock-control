@@ -15,6 +15,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Locale;
+
 @Service
 public class AuthService {
     private final UserRepository userRepository;
@@ -40,13 +42,14 @@ public class AuthService {
     }
 
     private AuthResponseDTO registerWithRole(RegisterRequestDTO dto, Role role){
-        if(userRepository.existsByEmail(dto.email())){
+        String normalizedEmail = normalizeEmail(dto.email());
+        if(userRepository.existsByEmail(normalizedEmail)){
             throw new EmailAlreadyExistsException("Email já está cadastrado");
         }
         User user = new User();
 
         user.setName(dto.name());
-        user.setEmail(dto.email().trim().toLowerCase());
+        user.setEmail(normalizedEmail);
         user.setRole(role);
         user.setPassword(passwordEncoder.encode(dto.password()));
 
@@ -57,11 +60,16 @@ public class AuthService {
 
     @Transactional(readOnly = true)
     public AuthResponseDTO login(LoginRequestDTO dto){
-        UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = new UsernamePasswordAuthenticationToken(dto.email(), dto.password());
+        String normalizedEmail = normalizeEmail(dto.email());
+        UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = new UsernamePasswordAuthenticationToken(normalizedEmail, dto.password());
         Authentication authentication =  authenticationManager.authenticate(usernamePasswordAuthenticationToken);
         User user = (User) authentication.getPrincipal();
         assert user != null;
         String token = tokenService.generateToken(user);
         return new AuthResponseDTO(token, "Bearer", tokenService.getExpirationSeconds(), user.getRole());
+    }
+
+    private String normalizeEmail(String email) {
+        return email.trim().toLowerCase(Locale.ROOT);
     }
 }
