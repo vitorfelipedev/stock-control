@@ -12,12 +12,15 @@ import dev.vitor.stock_control.mapper.StockMovementMapper;
 import dev.vitor.stock_control.repository.ProductRepository;
 import dev.vitor.stock_control.repository.StockMovementRepository;
 import dev.vitor.stock_control.repository.UserRepository;
+import org.springframework.security.authentication.AuthenticationCredentialsNotFoundException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Locale;
 
 @Service
 public class StockMovementService {
@@ -40,7 +43,11 @@ public class StockMovementService {
             product.setQuantity(product.getQuantity().add(dto.qtde()));
         } else if (dto.movementType() == MovementType.OUT) {
             if(product.getQuantity().compareTo(dto.qtde()) < 0){
-                throw new BusinessRuleException("Estoque Insuficiente...");
+                throw new BusinessRuleException(
+                        "Estoque insuficiente para o produto " + product.getSku()
+                                + ". Disponível: " + product.getQuantity()
+                                + ", solicitado: " + dto.qtde()
+                );
             }
             product.setQuantity(product.getQuantity().subtract(dto.qtde()));
         }
@@ -52,9 +59,22 @@ public class StockMovementService {
 
     private User getAuthenticatedUser() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        String email = (authentication != null) ? authentication.getName() : null;
-        return userRepository.findByEmail(email)
-                .orElseThrow(() -> new ResourceNotFoundException("Usuário autenticado não encontrado: " + email));
+        if (authentication == null || !authentication.isAuthenticated()) {
+            throw new AuthenticationCredentialsNotFoundException("Usuário não autenticado");
+        }
+        if (authentication.getPrincipal() instanceof Jwt jwt) {
+            Object rawId = jwt.getClaim("userId");
+            if (rawId instanceof Number number) {
+                return userRepository.findById(number.longValue())
+                        .orElseThrow(() -> new AuthenticationCredentialsNotFoundException("Usuário autenticado não encontrado"));
+            }
+        }
+        String email = authentication.getName();
+        if (email == null || email.isBlank()) {
+            throw new AuthenticationCredentialsNotFoundException("Usuário não autenticado");
+        }
+        return userRepository.findByEmail(email.trim().toLowerCase(Locale.ROOT))
+                .orElseThrow(() -> new AuthenticationCredentialsNotFoundException("Usuário autenticado não encontrado"));
     }
 
     @Transactional(readOnly = true)

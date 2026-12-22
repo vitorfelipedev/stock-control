@@ -11,21 +11,8 @@
 	<groupId>dev.vitor</groupId>
 	<artifactId>stock-control</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
-	<url/>
-	<licenses>
-		<license/>
-	</licenses>
-	<developers>
-		<developer/>
-	</developers>
-	<scm>
-		<connection/>
-		<developerConnection/>
-		<tag/>
-		<url/>
-	</scm>
+	<name>stock-control</name>
+	<description>API REST de controle de estoque</description>
 	<properties>
 		<java.version>25</java.version>
 	</properties>

@@ -9,6 +9,7 @@ import dev.vitor.stock_control.exception.EmailAlreadyExistsException;
 import dev.vitor.stock_control.repository.UserRepository;
 import dev.vitor.stock_control.security.TokenService;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.AuthenticationServiceException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -63,8 +64,9 @@ public class AuthService {
         String normalizedEmail = normalizeEmail(dto.email());
         UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = new UsernamePasswordAuthenticationToken(normalizedEmail, dto.password());
         Authentication authentication =  authenticationManager.authenticate(usernamePasswordAuthenticationToken);
-        User user = (User) authentication.getPrincipal();
-        assert user != null;
+        if (!(authentication.getPrincipal() instanceof User user)) {
+            throw new AuthenticationServiceException("Falha ao recuperar os dados do usuário autenticado");
+        }
         String token = tokenService.generateToken(user);
         return new AuthResponseDTO(token, "Bearer", tokenService.getExpirationSeconds(), user.getRole());
     }
