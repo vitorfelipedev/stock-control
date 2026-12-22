@@ -26,6 +26,10 @@ public class StockMovement {
     @Column(nullable = false)
     private String reason;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "performed_by_id", nullable = false)
+    private User performedBy;
+
     @Column(nullable = false, updatable = false)
     private Instant createdAt;
 
@@ -83,5 +87,13 @@ public class StockMovement {
 
     public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public User getPerformedBy() {
+        return performedBy;
+    }
+
+    public void setPerformedBy(User performedBy) {
+        this.performedBy = performedBy;
     }
 }

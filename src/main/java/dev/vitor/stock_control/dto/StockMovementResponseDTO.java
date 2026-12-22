@@ -9,6 +9,8 @@ public record StockMovementResponseDTO(
         Long id,
         Long productId,
         MovementType movementType,
+        Long performedById,
+        String performedByName,
         BigDecimal qtde,
         String reason,
         Instant createdAt
