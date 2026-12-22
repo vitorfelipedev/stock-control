@@ -6,7 +6,7 @@ import jakarta.validation.constraints.Size;
 
 public record RegisterRequestDTO(
         @NotBlank
-        @Size(min = 5, max = 60, message = "O nome deve ter entre 5 e 60 caracteres")
+        @Size(min = 2, max = 60, message = "O nome deve ter entre 2 e 60 caracteres")
         String name,
 
         @NotBlank
