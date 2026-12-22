@@ -19,7 +19,7 @@ public class User implements UserDetails {
     private Long id;
 
     @NotBlank
-    @Size(min = 5, max = 60)
+    @Size(min = 2, max = 60)
     @Column(nullable = false, length = 60)
     private String name;
 

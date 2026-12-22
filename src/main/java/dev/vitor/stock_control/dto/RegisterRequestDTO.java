@@ -15,7 +15,7 @@ public record RegisterRequestDTO(
         String email,
 
         @NotBlank
-        @Size(min = 8, message = "A senha deve ter pelo menos 6 caracteres")
+        @Size(min = 8, message = "A senha deve ter pelo menos 8 caracteres")
         String password
         ){
 }
