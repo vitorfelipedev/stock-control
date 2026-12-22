@@ -14,7 +14,8 @@ public record StockMovementRequestDTO(
         MovementType movementType,
 
         @NotNull
-        @DecimalMin(value = "0.0001", message = "A quantidade de movimentação deve ser de pelo menos 1")
+        @DecimalMin(value = "0.0001", message = "A quantidade de movimentação deve ser no mínimo 0,0001")
+        @Digits(integer = 11, fraction = 4, message = "A quantidade deve ter no máximo 11 dígitos inteiros e 4 decimais")
         BigDecimal qtde,
 
         @NotBlank
