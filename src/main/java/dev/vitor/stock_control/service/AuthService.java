@@ -46,7 +46,7 @@ public class AuthService {
         User user = new User();
 
         user.setName(dto.name());
-        user.setEmail(dto.email());
+        user.setEmail(dto.email().trim().toLowerCase());
         user.setRole(role);
         user.setPassword(passwordEncoder.encode(dto.password()));
 

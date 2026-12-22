@@ -35,7 +35,7 @@ public class StockMovementService {
 
     @Transactional
     public StockMovementResponseDTO registerMovement(StockMovementRequestDTO dto){
-        Product product = productRepository.findByIdAndActiveTrue(dto.productId()).orElseThrow(()->new ResourceNotFoundException("Produto não encontrado: " + dto.productId()));
+        Product product = productRepository.findByIdAndActiveTrueForUpdate(dto.productId()).orElseThrow(()->new ResourceNotFoundException("Produto não encontrado: " + dto.productId()));
         if(dto.movementType() == MovementType.IN){
             product.setQuantity(product.getQuantity().add(dto.qtde()));
         } else if (dto.movementType() == MovementType.OUT) {
